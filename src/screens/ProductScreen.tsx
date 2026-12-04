@@ -1,6 +1,14 @@
 import { adaptive } from "@toss/tds-colors";
-import { Border, ListRow, Paragraph, TableRow } from "@toss/tds-mobile";
+import {
+  Border,
+  Button,
+  ListRow,
+  Modal,
+  Paragraph,
+  TableRow,
+} from "@toss/tds-mobile";
 import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { fetchBranch, fetchProductDetail } from "../api";
 import {
@@ -21,29 +29,73 @@ import {
 } from "../shared/format";
 
 /**
- * 상품 사진. 다이소 CDN 사진은 흰 배경이라 회색 판 위에 둔다. 재고·진열 위치가
- * 첫 화면에서 밀려나지 않도록 사진은 160px 로 둔다.
+ * 상품 사진. 화면 너비를 채우되(object-fit: cover) 재고·진열 위치가 첫 화면에서
+ * 밀려나지 않도록 3:2 로 자른다. 누르면 모달에서 자르지 않은 원본 비율로 크게 본다.
  */
-function ProductImage({ src }: { src: string }) {
+function ProductImage({ src, name }: { src: string; name: string }) {
+  const [open, setOpen] = useState(false);
   return (
-    <div
-      style={{
-        margin: "8px 24px 0",
-        borderRadius: 20,
-        background: adaptive.grey50,
-        display: "flex",
-        justifyContent: "center",
-        padding: 16,
-      }}
-    >
-      <img
-        src={src}
-        alt=""
-        width={160}
-        height={160}
-        style={{ objectFit: "contain", borderRadius: 12 }}
-      />
-    </div>
+    <>
+      <div
+        role="button"
+        tabIndex={0}
+        aria-label="사진 크게 보기"
+        onClick={() => setOpen(true)}
+        onKeyDown={(event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            setOpen(true);
+          }
+        }}
+        style={{
+          margin: "8px 24px 0",
+          borderRadius: 20,
+          overflow: "hidden",
+          background: adaptive.grey100,
+          cursor: "zoom-in",
+        }}
+      >
+        <img
+          src={src}
+          alt={name}
+          style={{
+            display: "block",
+            width: "100%",
+            aspectRatio: "3 / 2",
+            objectFit: "cover",
+          }}
+        />
+      </div>
+
+      <Modal open={open} onOpenChange={setOpen}>
+        <Modal.Overlay onClick={() => setOpen(false)} />
+        <Modal.Content style={{ padding: 16 }}>
+          <img
+            src={src}
+            alt={name}
+            style={{
+              display: "block",
+              width: "100%",
+              maxHeight: "65dvh",
+              objectFit: "contain",
+              borderRadius: 12,
+              background: adaptive.grey100,
+            }}
+          />
+          <div style={{ marginTop: 16 }}>
+            <Button
+              display="block"
+              size="large"
+              color="dark"
+              variant="weak"
+              onClick={() => setOpen(false)}
+            >
+              닫기
+            </Button>
+          </div>
+        </Modal.Content>
+      </Modal>
+    </>
   );
 }
 
@@ -103,7 +155,9 @@ export function ProductScreen() {
 
   return (
     <main>
-      {summary?.image ? <ProductImage src={summary.image} /> : null}
+      {summary?.image ? (
+        <ProductImage src={summary.image} name={summary.name} />
+      ) : null}
       <ScreenTop
         title={summary?.name ?? `상품 ${id}`}
         subtitle={
@@ -130,7 +184,8 @@ export function ProductScreen() {
             align="space-between"
             left="매장"
             right={branchName}
-            style={{ marginTop: 8 }}
+            // 아래 구분선(Border)에 붙지 않게 띄운다.
+            style={{ marginTop: 8, marginBottom: 16 }}
           />
 
           {detail.data.stock === 0 ? (

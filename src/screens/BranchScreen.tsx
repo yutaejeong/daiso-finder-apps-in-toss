@@ -16,6 +16,7 @@ import {
   useParams,
   useSearchParams,
 } from "react-router-dom";
+import { logProductSearch } from "../analytics";
 import { fetchBranch, fetchPopularProducts, searchProducts } from "../api";
 import {
   Disclaimer,
@@ -167,6 +168,10 @@ export function BranchScreen() {
   function onSubmit(value: string) {
     // 7자리 상품 번호를 넣으면 검색하지 않고 바로 상품 화면으로 간다.
     const productNumber = parseProductNumber(value);
+    logProductSearch({
+      branchCode: code,
+      kind: productNumber ? "product_number" : "keyword",
+    });
     if (productNumber) {
       navigate(`/branch/${encodeURIComponent(code)}/product/${productNumber}`);
       return;

@@ -38,7 +38,7 @@ export function LoadMore({
     <div ref={ref} style={{ padding: "8px 24px 16px" }}>
       <Button
         display="block"
-        size="medium"
+        size="large"
         color="dark"
         variant="weak"
         onClick={onLoadMore}

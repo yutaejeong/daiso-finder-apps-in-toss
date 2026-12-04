@@ -20,7 +20,10 @@ import {
   placeLabel,
 } from "../shared/format";
 
-/** 상품 사진. 다이소 CDN 사진은 흰 배경이라 회색 판 위에 둔다. */
+/**
+ * 상품 사진. 다이소 CDN 사진은 흰 배경이라 회색 판 위에 둔다. 재고·진열 위치가
+ * 첫 화면에서 밀려나지 않도록 사진은 160px 로 둔다.
+ */
 function ProductImage({ src }: { src: string }) {
   return (
     <div
@@ -36,8 +39,8 @@ function ProductImage({ src }: { src: string }) {
       <img
         src={src}
         alt=""
-        width={200}
-        height={200}
+        width={160}
+        height={160}
         style={{ objectFit: "contain", borderRadius: 12 }}
       />
     </div>
@@ -56,7 +59,7 @@ function Stat({ label, value }: { label: string; value: string }) {
       }}
     >
       <Paragraph typography="t7">
-        <Paragraph.Text color={adaptive.grey600}>{label}</Paragraph.Text>
+        <Paragraph.Text color={adaptive.grey700}>{label}</Paragraph.Text>
       </Paragraph>
       <Paragraph typography="t4" style={{ marginTop: 4 }}>
         <Paragraph.Text color={adaptive.grey900} fontWeight="bold">

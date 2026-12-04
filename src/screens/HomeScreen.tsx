@@ -176,7 +176,8 @@ export function HomeScreen() {
                     <ListRow.IconButton
                       name="icon-x-mono"
                       color={adaptive.grey500}
-                      iconSize={16}
+                      // 공식 UI/UX 가이드: 토스 아이콘은 24~40px.
+                      iconSize={24}
                       aria-label={`${branch.name} 최근 목록에서 지우기`}
                       onClick={(event) => {
                         event.stopPropagation();
@@ -200,7 +201,12 @@ export function HomeScreen() {
                   onClick={() => openBranch(item.code)}
                   withArrow
                   left={
-                    <ListRow.AssetText shape="squircle" size="xsmall">
+                    // xsmall·small 은 숫자가 10~11px 이라 읽기 어렵다. medium + 진한 파랑.
+                    <ListRow.AssetText
+                      shape="squircle"
+                      size="medium"
+                      color={adaptive.blue700}
+                    >
                       {String(index + 1)}
                     </ListRow.AssetText>
                   }

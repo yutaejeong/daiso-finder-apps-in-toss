@@ -1,6 +1,7 @@
 /*
  * 컴포넌트 스타일은 모두 TDS(@toss/tds-mobile)가 맡는다. 여기에는 문서 바탕만 둔다.
- * 글꼴은 토스 앱 WebView 의 시스템 글꼴(Toss Product Sans)을 따르도록 따로 싣지 않는다.
+ * 글꼴은 TDS 컴포넌트가 토스 앱 안에서 알아서 입힌다(공식 문서 "디자인 도구").
+ * 문서에 안내되지 않은 토스 전용 서체 이름을 여기서 직접 지정하지 않는다.
  */
 *,
 *::before,
@@ -18,7 +19,6 @@ body {
 
 body {
   font-family:
-    "Toss Product Sans",
     -apple-system,
     BlinkMacSystemFont,
     "Apple SD Gothic Neo",
@@ -32,8 +32,15 @@ body {
 
 main {
   min-height: 100dvh;
-  /* 홈 인디케이터에 마지막 줄이 가리지 않게 */
-  padding-bottom: env(safe-area-inset-bottom);
+  /*
+   * 홈 인디케이터에 마지막 줄이 가리지 않게. 토스 앱 WebView 에서는 env() 가 0 으로
+   * 나올 수 있어서, TDSMobileAITProvider 가 SDK getSafeAreaInsets() 로 채우는
+   * --toss-safe-area-bottom 을 먼저 쓴다.
+   */
+  padding-bottom: max(
+    var(--toss-safe-area-bottom, 0px),
+    env(safe-area-inset-bottom, 0px)
+  );
 }
 
 form {

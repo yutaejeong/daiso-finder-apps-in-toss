@@ -1,0 +1,7 @@
+# pnpm 10 은 의존성의 설치 스크립트를 기본으로 막는다. vite 가 쓰는 esbuild 만 허용한다.
+allowBuilds:
+  esbuild: true
+# @apps-in-toss/cli 가 끌고 오는 패키지. 설치 스크립트(postinstall)는 버전 확인뿐이라
+# 돌리지 않는다.
+ignoredBuiltDependencies:
+  - protobufjs

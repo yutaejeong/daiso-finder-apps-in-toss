@@ -248,6 +248,9 @@ export function BranchScreen() {
         value={input}
         onChange={setInput}
         onSubmit={onSubmit}
+        sticky
+        // 재고 스트림이 도는 동안(첫 페이지·더 보기 모두) 입력을 막는다.
+        disabled={products.isFetching}
       />
 
       {keyword.length === 0 ? (

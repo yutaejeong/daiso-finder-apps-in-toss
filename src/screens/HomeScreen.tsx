@@ -137,6 +137,8 @@ export function HomeScreen() {
         value={input}
         onChange={setInput}
         onSubmit={onSubmit}
+        sticky
+        disabled={searching || locating}
       />
       {/* 좌우는 검색창(16px)과 끝선을 맞추고, 아래 구분선과는 띄운다. */}
       <div style={{ padding: "0 16px 24px" }}>

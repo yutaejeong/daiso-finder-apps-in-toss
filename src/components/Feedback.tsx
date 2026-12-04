@@ -83,9 +83,16 @@ export function Notice({ children }: { children: ReactNode }) {
  */
 export function Disclaimer() {
   return (
-    <BottomInfo>
+    // 기본 bottomGradient(회색→투명)는 고지 아래로 빈 띠를 길게 만든다. 끄고,
+    // 화면이 짧으면 바닥에 붙도록 margin-top:auto(main 은 세로 flex), 홈 인디케이터
+    // 여백은 회색 바탕 안에서 준다.
+    <BottomInfo bottomGradient="none" style={{ marginTop: "auto" }}>
       {/* BottomInfo 회색 바탕 위라 grey500 은 대비가 2.8:1 로 낮다. grey700(6.5:1) */}
-      <Paragraph typography="t7" style={{ padding: "24px 24px 32px" }}>
+      {/* 위아래 24px 는 BottomInfo 가 이미 준다. 여기서는 좌우와 홈 인디케이터만. */}
+      <Paragraph
+        typography="t7"
+        style={{ padding: "0 24px var(--safe-bottom, 0px)" }}
+      >
         <Paragraph.Text color={adaptive.grey700}>
           다이소 파인더는 아성다이소의 공식 서비스가 아닌 개인 오픈소스
           프로젝트예요. 재고와 진열 위치는 다이소몰에 공개된 정보라 매장 상황과

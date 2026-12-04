@@ -138,7 +138,8 @@ export function HomeScreen() {
         onChange={setInput}
         onSubmit={onSubmit}
       />
-      <div style={{ padding: "8px 24px 0" }}>
+      {/* 좌우는 검색창(16px)과 끝선을 맞추고, 아래 구분선과는 띄운다. */}
+      <div style={{ padding: "0 16px 24px" }}>
         <Button
           display="block"
           size="large"

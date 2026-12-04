@@ -109,7 +109,7 @@ export function HomeScreen() {
     if (!position.ok) {
       setLocationError(
         position.reason === "denied"
-          ? "위치 권한이 없어 주변 매장을 찾지 못했어요. 매장 이름으로 검색해 주세요."
+          ? "위치 권한을 허용하면 내 주변 매장을 볼 수 있어요. 지금은 매장 이름으로 찾아보세요."
           : "현재 위치를 확인하지 못했어요. 잠시 후 다시 시도해 주세요.",
       );
       return;
@@ -230,7 +230,7 @@ export function HomeScreen() {
           />
           {relaxed && query.type === "keyword" ? (
             <Notice>
-              ‘{query.keyword}’ 결과가 없어 ‘{relaxed.keyword}’(으)로 찾았어요.
+              ‘{query.keyword}’ 대신 ‘{relaxed.keyword}’(으)로 찾았어요.
             </Notice>
           ) : null}
           {result.isPending ? (

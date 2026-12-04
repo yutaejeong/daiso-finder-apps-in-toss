@@ -135,8 +135,7 @@ export function ProductScreen() {
 
           {detail.data.stock === 0 ? (
             <Notice>
-              지금 {branchName}에는 재고가 없어요. 아래 근처 매장을 확인해
-              보세요.
+              {branchName}에는 지금 재고가 없어요.
             </Notice>
           ) : null}
 

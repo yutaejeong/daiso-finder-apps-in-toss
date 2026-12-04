@@ -229,13 +229,13 @@ export function BranchScreen() {
               color={adaptive.grey600}
             />
           }
-          contents={<ListRow.Texts type="1RowTypeA" top="지도에서 위치 보기" />}
+          contents={<ListRow.Texts type="1RowTypeA" top="네이버 지도에서 보기" />}
         />
       ) : null}
 
       {franchise ? (
         <Notice>
-          가맹점은 다이소몰에 재고를 거의 공개하지 않아 상품이 검색되지 않을 수
+          가맹점은 다이소몰에 재고를 거의 공개하지 않아서 상품이 안 나올 수
           있어요. 가까운 직영점에서 찾아보세요.
         </Notice>
       ) : null}
@@ -281,7 +281,7 @@ export function BranchScreen() {
           <SectionHeader title="재고가 있는 상품" />
           {relaxed ? (
             <Notice>
-              ‘{keyword}’ 결과가 없어 ‘{relaxed.keyword}’(으)로 찾았어요.
+              ‘{keyword}’ 대신 ‘{relaxed.keyword}’(으)로 찾았어요.
             </Notice>
           ) : null}
           {products.isPending ? (

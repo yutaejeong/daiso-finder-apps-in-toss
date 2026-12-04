@@ -8,8 +8,9 @@ import {
   TableRow,
 } from "@toss/tds-mobile";
 import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { logProductDetail } from "../analytics";
 import { fetchBranch, fetchProductDetail } from "../api";
 import {
   Disclaimer,
@@ -145,6 +146,22 @@ export function ProductScreen() {
     queryFn: ({ signal }) => fetchProductDetail(id, code, signal),
     staleTime: 60 * 1000,
   });
+
+  // 재고·진열 위치를 받아 보여 준 순간을 핵심 지표(대표 전환)로 남긴다.
+  // 매장·상품 조합마다 한 번만(재조회·리렌더로 중복되지 않게).
+  const logged = useRef<string | null>(null);
+  useEffect(() => {
+    if (!detail.data) return;
+    const key = `${code}/${id}`;
+    if (logged.current === key) return;
+    logged.current = key;
+    logProductDetail({
+      branchCode: code,
+      productId: id,
+      stock: detail.data.stock,
+      hasPlace: placeLabel(detail.data.stairNo, detail.data.zoneNo) !== null,
+    });
+  }, [code, id, detail.data]);
 
   const branchName = branch.data
     ? formatDaisoBranchName(branch.data.name)

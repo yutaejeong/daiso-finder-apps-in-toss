@@ -23,7 +23,7 @@
 
 ## 시작하기
 
-Node 22, pnpm 10.
+Node 22, pnpm 10 이상.
 
 ```bash
 pnpm install

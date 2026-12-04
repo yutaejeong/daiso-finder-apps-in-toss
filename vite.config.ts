@@ -32,6 +32,10 @@ export default defineConfig(({ mode }) => {
     build: {
       outDir: "dist",
       emptyOutDir: true,
+      // JS·CSS 를 dist 바로 아래에 둔다. ait CLI(3.12.1)는 .ait 안의 파일 이름을
+      // path.relative 로 만들어서 Windows 에서 빌드하면 `sources/assets\index-….js`
+      // 처럼 역슬래시가 들어간다. 하위 폴더가 없으면 어느 OS 에서 빌드해도 같다.
+      assetsDir: "",
       // 토스 앱 WebView(iOS 15+, Android Chrome 최신) 기준.
       target: "es2020",
       // TDS(@toss/tds-mobile)는 미리 묶인 단일 파일(약 1.1MB)이라 트리 셰이킹이

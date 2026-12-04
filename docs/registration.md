@@ -131,7 +131,7 @@
 
 로고 PNG 는 `assets/app-logo.svg` 를 600×600 으로 렌더한 것이다. 웹 아이콘
 (웹 저장소 `public/ms-icon-310x310.png`)의 돋보기를 같은 좌표로 다시 그렸다.
-스크린샷은 `pnpm preview` 화면을 318×524 @2x 로 찍었다.
+스크린샷은 `pnpm dev` 화면을 318×524 @2x 로 찍었다(`pnpm preview` 는 API 가 CORS 에 막힌다).
 
 ## 출시 가이드 대응
 

@@ -39,10 +39,11 @@ export function EmptyResult({
     <Result
       style={{ padding: "40px 24px" }}
       figure={
+        // 공식 UI/UX 가이드: 토스 아이콘은 화면에서 24~40px 로 쓴다.
         <Asset.Icon
           name={icon}
           color={adaptive.grey400}
-          frameShape={{ width: 48, height: 48 }}
+          frameShape={{ width: 40, height: 40 }}
         />
       }
       title={title}
@@ -58,7 +59,7 @@ export function EmptyResult({
   );
 }
 
-/** 회색 상자 안의 짧은 안내문 */
+/** 회색 상자 안의 짧은 안내문. 사용자가 읽고 행동을 정하는 문장이라 본문 크기(t6)로 둔다. */
 export function Notice({ children }: { children: ReactNode }) {
   return (
     <div
@@ -69,7 +70,7 @@ export function Notice({ children }: { children: ReactNode }) {
         background: adaptive.grey100,
       }}
     >
-      <Paragraph typography="t7">
+      <Paragraph typography="t6">
         <Paragraph.Text color={adaptive.grey700}>{children}</Paragraph.Text>
       </Paragraph>
     </div>
@@ -83,8 +84,9 @@ export function Notice({ children }: { children: ReactNode }) {
 export function Disclaimer() {
   return (
     <BottomInfo>
+      {/* BottomInfo 회색 바탕 위라 grey500 은 대비가 2.8:1 로 낮다. grey700(6.5:1) */}
       <Paragraph typography="t7" style={{ padding: "24px 24px 32px" }}>
-        <Paragraph.Text color={adaptive.grey500}>
+        <Paragraph.Text color={adaptive.grey700}>
           다이소 파인더는 아성다이소의 공식 서비스가 아닌 개인 오픈소스
           프로젝트예요. 재고와 진열 위치는 다이소몰에 공개된 정보라 매장 상황과
           다를 수 있어요.

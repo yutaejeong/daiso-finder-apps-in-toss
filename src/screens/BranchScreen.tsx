@@ -1,6 +1,7 @@
 import { adaptive } from "@toss/tds-colors";
 import {
   Border,
+  ListRow,
   Loader,
   Paragraph,
   ProgressBar,
@@ -72,7 +73,7 @@ function SearchProgress({ progress }: { progress: ProductSearchProgress | null }
           이 매장의 재고를 확인하고 있어요
         </Paragraph.Text>
       </Paragraph>
-      <Paragraph typography="t7" style={{ marginTop: 4, marginBottom: 16 }}>
+      <Paragraph typography="t6" style={{ marginTop: 4, marginBottom: 16 }}>
         <Paragraph.Text color={adaptive.grey600}>
           {progress
             ? `상품 ${progress.scanned}개 중 ${progress.found}개를 찾았어요`
@@ -203,17 +204,6 @@ export function BranchScreen() {
           ) : undefined
         }
         subtitle={branch ? branch.address : "매장 정보를 불러오고 있어요"}
-        lower={
-          branch ? (
-            <Top.LowerButton
-              color="dark"
-              variant="weak"
-              onClick={() => openExternal(naverMapSearchUrl(branchName))}
-            >
-              지도에서 위치 보기
-            </Top.LowerButton>
-          ) : undefined
-        }
       />
 
       {openHours ? (
@@ -223,10 +213,29 @@ export function BranchScreen() {
           right={openHours}
         />
       ) : null}
+      {branch ? (
+        // 외부(지도 앱·브라우저)로 나가는 이동이라 버튼보다 꺾쇠가 있는 목록 줄이
+        // 맞고, 줄 전체가 눌려 터치 영역도 넉넉하다.
+        <ListRow
+          role="link"
+          onClick={() => openExternal(naverMapSearchUrl(branchName))}
+          withArrow
+          left={
+            <ListRow.AssetIcon
+              name="icon-map-mono"
+              shape="squircle"
+              size="small"
+              variant="fill"
+              color={adaptive.grey600}
+            />
+          }
+          contents={<ListRow.Texts type="1RowTypeA" top="네이버 지도에서 보기" />}
+        />
+      ) : null}
 
       {franchise ? (
         <Notice>
-          가맹점은 다이소몰에 재고를 거의 공개하지 않아 상품이 검색되지 않을 수
+          가맹점은 다이소몰에 재고를 거의 공개하지 않아서 상품이 안 나올 수
           있어요. 가까운 직영점에서 찾아보세요.
         </Notice>
       ) : null}
@@ -272,7 +281,7 @@ export function BranchScreen() {
           <SectionHeader title="재고가 있는 상품" />
           {relaxed ? (
             <Notice>
-              ‘{keyword}’ 결과가 없어 ‘{relaxed.keyword}’(으)로 찾았어요.
+              ‘{keyword}’ 대신 ‘{relaxed.keyword}’(으)로 찾았어요.
             </Notice>
           ) : null}
           {products.isPending ? (

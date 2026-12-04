@@ -58,7 +58,7 @@ export function ProductThumb({ image }: { image: string | null }) {
 
 /**
  * 상품 한 줄: 사진 / 이름 / 가격, 재고 검색 결과면 셋째 줄에 진열 위치·재고.
- * 위치는 이 앱에서 가장 중요한 값이라 강조색으로 보인다. 좁은 화면에서 이름이
+ * 위치는 이 앱에서 가장 중요한 값이라 강조색·굵게 보인다. 좁은 화면에서 이름이
  * 눌리지 않도록 오른쪽 칸을 쓰지 않는다.
  */
 export function ProductRow({
@@ -89,13 +89,20 @@ export function ProductRow({
             type="3RowTypeA"
             top={name}
             middle={formatPrice(price)}
+            middleProps={{ typography: "t6" }}
             bottom={[
               place ?? "위치 정보 없음",
               stock !== undefined ? `재고 ${stock}개` : null,
             ]
               .filter(Boolean)
               .join(" · ")}
-            bottomProps={{ color: adaptive.blue500, fontWeight: "bold" }}
+            // 3RowTypeA 기본(13px)은 이 앱의 핵심 값에 작다. 본문 크기(t6)로 올리고,
+            // 흰 바탕에서 읽히는 진한 파랑(blue700, 대비 5.4:1)을 쓴다.
+            bottomProps={{
+              typography: "t6",
+              color: adaptive.blue700,
+              fontWeight: "bold",
+            }}
           />
         ) : (
           <ListRow.Texts

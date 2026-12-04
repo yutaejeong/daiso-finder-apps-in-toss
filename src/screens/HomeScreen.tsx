@@ -109,7 +109,7 @@ export function HomeScreen() {
     if (!position.ok) {
       setLocationError(
         position.reason === "denied"
-          ? "위치 권한이 없어 주변 매장을 찾지 못했어요. 매장 이름으로 검색해 주세요."
+          ? "위치 권한을 허용하면 내 주변 매장을 볼 수 있어요. 지금은 매장 이름으로 찾아보세요."
           : "현재 위치를 확인하지 못했어요. 잠시 후 다시 시도해 주세요.",
       );
       return;
@@ -176,7 +176,8 @@ export function HomeScreen() {
                     <ListRow.IconButton
                       name="icon-x-mono"
                       color={adaptive.grey500}
-                      iconSize={16}
+                      // 공식 UI/UX 가이드: 토스 아이콘은 24~40px.
+                      iconSize={24}
                       aria-label={`${branch.name} 최근 목록에서 지우기`}
                       onClick={(event) => {
                         event.stopPropagation();
@@ -200,7 +201,12 @@ export function HomeScreen() {
                   onClick={() => openBranch(item.code)}
                   withArrow
                   left={
-                    <ListRow.AssetText shape="squircle" size="xsmall">
+                    // xsmall·small 은 숫자가 10~11px 이라 읽기 어렵다. medium + 진한 파랑.
+                    <ListRow.AssetText
+                      shape="squircle"
+                      size="medium"
+                      color={adaptive.blue700}
+                    >
                       {String(index + 1)}
                     </ListRow.AssetText>
                   }
@@ -224,7 +230,7 @@ export function HomeScreen() {
           />
           {relaxed && query.type === "keyword" ? (
             <Notice>
-              ‘{query.keyword}’ 결과가 없어 ‘{relaxed.keyword}’(으)로 찾았어요.
+              ‘{query.keyword}’ 대신 ‘{relaxed.keyword}’(으)로 찾았어요.
             </Notice>
           ) : null}
           {result.isPending ? (
